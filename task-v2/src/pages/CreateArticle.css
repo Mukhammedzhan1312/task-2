@@ -1,0 +1,238 @@
+/* src/pages/CreateArticle.css — САМЫЙ КРАСИВЫЙ РЕДАКТОР СТАТЕЙ В МИРЕ 2025 */
+
+.create-article-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #1a1a1a;
+}
+
+.create-article-page .container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Заголовок */
+.create-article-page h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  background: linear-gradient(to right, #ffffff, #e0e7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin-bottom: 1rem;
+  letter-spacing: -2px;
+}
+
+.create-article-page p.text-xl {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.4rem;
+  margin-bottom: 4rem;
+  font-weight: 300;
+}
+
+/* Основная карточка формы */
+.create-form {
+  background: white;
+  border-radius: 32px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  padding: 4rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Поля ввода */
+.create-form input,
+.create-form textarea,
+.create-form select {
+  width: 100%;
+  padding: 1.25rem 1.75rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 20px;
+  font-size: 1.125rem;
+  background: #fafbfc;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.create-form input:focus,
+.create-form textarea:focus,
+.create-form select:focus {
+  border-color: #667eea;
+  background: white;
+  box-shadow: 
+    0 0 0 4px rgba(102, 126, 234, 0.15),
+    0 10px 25px -5px rgba(102, 126, 234, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Заголовок статьи */
+.create-form input[placeholder*="Заголовок"] {
+  font-size: 3rem;
+  font-weight: 800;
+  padding: 1.75rem 2rem;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffffff, #f8fafc);
+  border: 2px solid #cbd5e1;
+}
+
+.create-form input[placeholder*="URL"] {
+  font-family: 'JetBrains Mono', monospace;
+  background: #f1f5f9;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Подписи */
+.create-form label {
+  display: block;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  letter-spacing: -0.5px;
+}
+
+/* Блок контента */
+.create-form .bg-gray-50 {
+  background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
+  border: 3px dashed #cbd5e1;
+  border-radius: 28px;
+  padding: 3rem;
+  position: relative;
+}
+
+.create-form .bg-gray-50::before {
+  content: "Контент статьи";
+  position: absolute;
+  top: -16px;
+  left: 2rem;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* Цитата */
+.create-form textarea[placeholder*="Цитата"] {
+  font-style: italic;
+  font-size: 1.6rem;
+  background: linear-gradient(145deg, #fffaf0, #fff7ed);
+  border: 2px dashed #ff8b5c;
+  font-family: 'Georgia', serif;
+  color: #7c2d12;
+}
+
+/* Галочка "Главная статья" */
+.create-form label.flex {
+  background: white;
+  padding: 1.5rem 2rem;
+  border-radius: 20px;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.create-form label.flex:hover {
+  border-color: #667eea;
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+  transform: translateY(-4px);
+}
+
+.create-form label.flex input[type="checkbox"] {
+  width: 28px;
+  height: 28px;
+  accent-color: #667eea;
+  border-radius: 8px;
+}
+
+/* Кнопки */
+.form-actions {
+  display: flex;
+  gap: 2rem;
+  margin-top: 5rem;
+  padding-top: 3rem;
+  border-top: 3px solid #e2e8f0;
+}
+
+.btn-publish {
+  flex: 1;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 800;
+  padding: 1.5rem 3rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+  transition: all 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-publish:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px rgba(102, 126, 234, 0.5);
+}
+
+.btn-publish:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-cancel {
+  flex: 1;
+  background: transparent;
+  color: #64748b;
+  font-weight: 700;
+  font-size: 1.3rem;
+  padding: 1.5rem 3rem;
+  border: 3px solid #e2e8f0;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #1e293b;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .create-article-page h1 {
+    font-size: 2.8rem;
+  }
+  
+  .create-form {
+    padding: 2rem;
+    border-radius: 20px;
+  }
+  
+  .create-form input:first-of-type {
+    font-size: 2.2rem;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .btn-publish,
+  .btn-cancel {
+    width: 100%;
+  }
+}

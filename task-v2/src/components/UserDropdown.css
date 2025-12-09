@@ -1,0 +1,101 @@
+
+
+/* Выпадающее меню */
+.user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 300px;
+  background: #1a1a1f;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .7);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all .4s cubic-bezier(.19, 1, .22, 1);
+  z-index: 999;
+  border: 1px solid rgba(255, 255, 255, .08);
+  backdrop-filter: blur(20px);
+}
+
+.user-menu:hover .user-dropdown,
+.user-dropdown.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, .15), transparent);
+}
+
+.dropdown-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+}
+
+.dropdown-header strong {
+  font-size: 17px;
+  display: block;
+}
+
+.dropdown-header p {
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+.dropdown-links {
+  padding: 8px 0;
+}
+
+.dropdown-links a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  font-size: 15px;
+  transition: all .3s;
+}
+
+.dropdown-links a:hover {
+  background: rgba(0, 212, 255, .1);
+  color: var(--accent);
+}
+
+.dropdown-links hr {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.dropdown-links .logout {
+  color: #ff4444;
+}
+
+.dropdown-links .logout:hover {
+  background: rgba(255, 68, 68, .15);
+  color: #ff6666;
+}
+
+/* Мобильное меню (пока просто иконка) */
+.mobile-menu-btn {
+  display: none;
+}
+
+@media (max-width: 968px) {
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .nav-desktop, .top-bar-right button:not(.mobile-menu-btn) {
+    display: none;
+  }
+}

@@ -1,0 +1,239 @@
+/* src/styles/Header.css */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: transparent;
+  transition: all .4s ease;
+}
+
+
+.top-bar-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 18, 18, .95);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.header.scrolled .top-bar-backdrop {
+  opacity: 1;
+}
+
+.top-bar {
+  position: relative;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(12px);
+  z-index: 1001;
+}
+
+.logo {
+  justify-content: space-between;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: white;
+  display: inline-block;
+}
+
+.logo a {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: white;
+}
+
+.nav-desktop {
+  display: flex;
+  gap: 36px;
+}
+
+.nav-desktop a {
+  color: white;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color .3s;
+}
+
+.nav-desktop a:hover {
+  color: var(--accent);
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.top-bar-right button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  position: relative;
+  transition: all .3s;
+}
+
+.top-bar-right button:hover {
+  color: var(--accent);
+  background: rgba(0, 212, 255, .15);
+}
+
+.notification-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #ff2d55;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-profile{
+  color: white;
+  border-radius: 50px;
+  font-size: 18px !important;
+  padding: 6px 8px !important;
+  border-radius: 50px;
+  margin-right:10px;
+}
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+
+.user-avatar-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px !important;
+  padding: 6px 8px !important;
+  border-radius: 50px;
+  color: white;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, .2);
+  transition: border-color .3s;
+}
+
+.user-avatar-btn:hover .user-avatar {
+  border-color: var(--accent);
+}
+
+.user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 300px;
+  background: #1a1a1f;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .7);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all .4s cubic-bezier(.19, 1, .22, 1);
+  z-index: 999;
+  border: 1px solid rgba(255, 255, 255, .08);
+  backdrop-filter: blur(20px);
+  margin-top: 8px;
+}
+
+
+
+.user-menu:hover .user-dropdown,
+.user-dropdown.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, .15), transparent);
+}
+
+.dropdown-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+}
+
+.dropdown-header strong {
+  font-size: 17px;
+}
+
+.dropdown-header p {
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+.dropdown-links a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  font-size: 15px;
+  transition: all .3s;
+}
+
+.dropdown-links a:hover {
+  background: rgba(0, 212, 255, .1);
+  color: var(--accent);
+}
+
+.dropdown-links hr {
+  margin: 8px 24px;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.dropdown-links .logout {
+  color: #ff4444;
+}
+
+.dropdown-links .logout:hover {
+  background: rgba(255, 68, 68, .15);
+  color: #ff6666;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+@media (max-width: 968px) {
+
+  .nav-desktop,
+  .top-bar-right button:not(.mobile-menu-btn) {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+}

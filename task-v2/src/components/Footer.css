@@ -1,0 +1,35 @@
+/* Footer */
+.footer {
+    background: #0a0a0a;
+    padding: 80px 0 40px;
+}
+
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 50px;
+    margin-bottom: 60px;
+}
+
+.footer-col h4 {
+    font-size: 19px;
+    margin-bottom: 24px;
+}
+
+.footer-col a:hover {
+    color: var(--accent);
+}
+
+.socials {
+    display: flex;
+    gap: 18px;
+    margin-top: 24px;
+    font-size: 24px;
+}
+
+.copyright {
+    text-align: center;
+    color: #555;
+    font-size: 14px;
+}

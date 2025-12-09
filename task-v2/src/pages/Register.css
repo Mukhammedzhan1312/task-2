@@ -1,0 +1,234 @@
+/* src/pages/Register.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+.register-page {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.gradient-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+              #000;
+  z-index: 0;
+}
+
+.gradient-blob {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  right: -10%;
+  bottom: -10%;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.25) 0%, transparent 70%);
+  filter: blur(120px);
+  animation: float 25s infinite alternate;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-80px, 100px) rotate(-8deg); }
+}
+
+.register-content {
+  display: grid;
+  grid-template-columns: 1fr 500px;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 100px;
+  align-items: center;
+  z-index: 1;
+  position: relative;
+}
+
+.register-branding {
+  padding: 40px 0;
+}
+
+.logo-gradient {
+  font-size: 52px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #00d4ff, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -2px;
+  margin-bottom: 32px;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.hero-title {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -2px;
+}
+
+.hero-subtitle {
+  font-size: 22px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 60px;
+}
+
+.benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.benefit-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(0, 212, 255, 0.15);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00d4ff;
+  flex-shrink: 0;
+}
+
+/* Форма */
+.register-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 32px;
+  padding: 56px;
+  box-shadow: 0 32px 100px rgba(0, 0, 0, 0.6);
+}
+
+.form-header h2 {
+  font-size: 36px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.form-header p {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+.input-wrapper {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 20px 20px 20px 56px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  color: white;
+  font-size: 17px;
+  transition: all 0.4s;
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.input-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+.terms-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 32px 0;
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.terms-checkbox input {
+  position: absolute;
+  opacity: 0;
+}
+
+.checkmark-icon {
+  opacity: 0;
+  transition: opacity 0.3s;
+  color: black;
+}
+
+.terms-checkbox input:checked ~ .checkmark-icon {
+  opacity: 1;
+}
+
+.terms-checkbox::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.terms-checkbox input:checked::before {
+  background: #00d4ff;
+  border-color: #00d4ff;
+}
+
+.terms-checkbox a {
+  color: #00d4ff;
+  text-decoration: underline;
+}
+
+.btn-primary, .social-btn, .link-bold, .divider, .social-buttons, .login-prompt {
+  /* Те же стили, что и в Login.css — просто скопируй их оттуда */
+  /* (чтобы не дублировать — можно вынести в общий файл globals.css позже) */
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+  .register-content {
+    grid-template-columns: 1fr;
+    gap: 60px;
+    text-align: center;
+  }
+  .hero-title { font-size: 52px; }
+}
+
+@media (max-width: 640px) {
+  .register-card { padding: 40px 32px; }
+  .hero-title { font-size: 44px; }
+}

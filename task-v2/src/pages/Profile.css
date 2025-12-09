@@ -1,0 +1,350 @@
+/* src/pages/Profile.css */
+:root {
+  --bg: #0f0f14;
+  --card: #1a1a1f;
+  --text: #e0e0e0;
+  --text-light: #999;
+  --accent: #00d4ff;
+  --border: #2a2a2f;
+}
+
+.profile-hero {
+  padding: 100px 0 60px;
+  background: linear-gradient(to bottom, #111118, var(--bg));
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.profile-avatar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--accent);
+  box-shadow: 0 20px 60px rgba(0, 212, 255, .3);
+}
+
+.profile-info h1 {
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.profile-email {
+  font-size: 18px;
+  color: var(--text-light);
+  margin-bottom: 32px;
+}
+
+.profile-stats {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+  font-size: 18px;
+}
+
+.profile-stats strong {
+  display: block;
+  font-size: 32px;
+  color: var(--accent);
+  font-weight: 900;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-edit,
+.btn-logout {
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.btn-edit {
+  background: var(--accent);
+  color: black;
+}
+
+.btn-logout {
+  background: transparent;
+  color: var(--text-light);
+  border: 1px solid var(--border);
+}
+
+.btn-edit:hover {
+  background: white;
+  transform: translateY(-4px);
+}
+
+.btn-logout:hover {
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Вкладки */
+.profile-content {
+  padding: 40px 0 140px;
+}
+
+.tabs {
+  display: flex;
+  gap: 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 16px 0;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: .3s;
+}
+
+.tab:hover {
+  color: white;
+}
+
+.tab.active {
+  color: var(--accent);
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* Сохранённые карточки */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 32px;
+}
+
+.saved-card {
+  background: var(--card);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all .4s;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+}
+
+.saved-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, .6);
+}
+
+.saved-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.saved-info {
+  padding: 28px;
+  position: relative;
+}
+
+.tag {
+  background: var(--accent);
+  color: black;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.saved-info h3 {
+  font-size: 21px;
+  margin: 12px 0;
+  line-height: 1.4;
+}
+
+.meta {
+  color: var(--text-light);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.remove-btn {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  background: rgba(255, 255, 255, .1);
+  color: white;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  transition: .3s;
+}
+
+.remove-btn:hover {
+  background: var(--accent);
+  color: black;
+}
+
+/* Подписка */
+.subscription-card {
+  background: linear-gradient(135deg, #004466, #001122);
+  border-radius: 28px;
+  padding: 48px;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+  border: 1px solid rgba(0, 212, 255, .2);
+  box-shadow: 0 20px 60px rgba(0, 212, 255, .15);
+}
+
+.plan {
+  font-size: 18px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.price {
+  font-size: 64px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.price span {
+  font-size: 28px;
+  color: var(--text-light);
+}
+
+.status {
+  font-size: 18px;
+  color: #0f0;
+  margin-bottom: 32px;
+}
+
+.btn-manage {
+  background: var(--accent);
+  color: black;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.empty {
+  text-align: center;
+  padding: 100px 20px;
+  font-size: 22px;
+  color: var(--text-light);
+}
+
+/* Новые классы для профиля */
+.tab-count {
+  background: #667eea;
+  color: white;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-left: 0.5rem;
+}
+
+.btn-create {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 0.8rem 1.8rem;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s;
+}
+
+.btn-create:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #64748b;
+}
+
+.empty-state .empty-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  opacity: 0.3;
+}
+
+.empty-state h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #1e293b;
+}
+
+.article-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.btn-small.danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Адаптив */
+@media (max-width: 968px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+  .profile-avatar {
+    width: 160px;
+    height: 160px;
+  }
+  .tabs {
+    justify-content: center;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .articles-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-info h1 {
+    font-size: 38px;
+  }
+}
